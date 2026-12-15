@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сидорычев Фёдор — Архитектор</title>
+    <meta name="description" content="Портфолио архитектора Сидорычева Фёдора Евгеньевича. Образование МАРХИ, МКАГ. Опыт работы в Мосжилниипроект, Бюро Асадова, ГлавАПУ.">
+    
+    <!-- ============================================
+         ПОДКЛЮЧЕНИЕ ШРИФТОВ
+         Inter — основной текст
+         Space Grotesk — заголовки
+         ============================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           ОБЩИЕ СТИЛИ И СБРОС
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #fafafa;
+            --color-surface: #ffffff;
+            --color-text: #1a1a1a;
+            --color-text-secondary: #666666;
+            --color-text-tertiary: #999999;
+            --color-accent: #1a1a1a;
+            --color-border: #e5e5e5;
+            --color-border-light: #f0f0f0;
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --max-width: 1200px;
+            --section-padding: 120px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           НАВИГАЦИЯ (фиксированная, верхняя)
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border-light);
+            transition: var(--transition);
+        }
+
+        .nav__inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav__logo {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav__links a {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: color var(--transition);
+        }
+
+        .nav__links a:hover {
+            color: var(--color-text);
+        }
+
+        /* Кнопка мобильного меню (бургер) */
+        .nav__burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+
+        .nav__burger span {
+            width: 20px;
+            height: 1.5px;
+            background: var(--color-text);
+            transition: var(--transition);
+            display: block;
+        }
+
+        /* ============================================
+           ПЕРВЫЙ ЭКРАН (HERO)
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 40px 80px;
+        }
+
+        .hero__inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero__label {
+            font-family: var(--font-heading);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text-tertiary);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero__label::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--color-text-tertiary);
+        }
+
+        .hero__name {
+            font-family: var(--font-heading);
+            font-size: clamp(42px, 6vw, 72px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            color: var(--color-text);
+        }
+
+        .hero__title {
+            font-family: var(--font-heading);
+            font-size: clamp(20px, 2.5vw, 28px);
+            font-weight: 400;
+            color: var(--color-text-secondary);
+            margin-bottom: 48px;
+        }
+
+        /* Контейнер: слева — образование и опыт (2 колонки), справа — фото */
+        .hero__content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 64px;
+            align-items: start;
+        }
+
+        /* Два столбца: образование и опыт */
+        .hero__summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .hero__summary-block {
+            border-left: 2px solid var(--color-text);
+            padding-left: 20px;
+        }
+
+        .hero__summary-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .hero__summary-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--color-text-secondary);
+        }
+
+        .hero__summary-text strong {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* ============================================
+           БЛОК С ФОТО АРХИТЕКТОРА (справа на первом экране)
+           ============================================ */
+        .hero__avatar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .hero__avatar__frame {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: var(--color-border-light);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero__avatar__frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            /* Лёгкий ч/б фильтр в спокойном состоянии */
+            filter: grayscale(40%) contrast(1.05);
+            transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* При наведении — полный ч/б для строгого архитектурного вида */
+        .hero__avatar__frame:hover img {
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        /* Заглушка, если фото нет */
+        .hero__avatar__placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg, #f2f2f2 0%, #e8e8e8 100%);
+            color: var(--color-text-tertiary);
+            gap: 12px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .hero__avatar__placeholder svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.35;
+        }
+
+        .hero__avatar__placeholder span {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.5;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           СЕКЦИИ — ОБЩИЕ СТИЛИ
+           ============================================ */
+        .section {
+            padding: var(--section-padding) 40px;
+        }
+
+        .section__inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section__header {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 64px;
+        }
+
+        .section__number {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-tertiary);
+            letter-spacing: 0.05em;
+        }
+
+        .section__title {
+            font-family: var(--font-heading);
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+        }
+
+        .section__line {
+            flex: 1;
+            height: 1px;
+            background: var(--color-border);
+            margin-left: 24px;
+        }
+
+        /* ============================================
+         БЛОК «ВЛАДЕНИЕ ПРОГРАММАМИ»
+         ============================================ */
+        .skills {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border-light);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .skills__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 80px;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .skill-item__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .skill-item__name {
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .skill-item__percent {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-text-tertiary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .skill-item__bar {
+            width: 100%;
+            height: 3px;
+            background: var(--color-border-light);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .skill-item__fill {
+            height: 100%;
+            background: var(--color-text);
+            border-radius: 2px;
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ============================================
+           БЛОК «ПРОЕКТЫ»
+           ============================================ */
+        .projects__filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 400;
+            padding: 10px 20px;
+            border: 1px solid var(--color-border);
+            background: transparent;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all var(--transition);
+            letter-spacing: 0.01em;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--color-text);
+            color: var(--color-text);
+        }
+
+        .filter-btn.active {
+            background: var(--color-text);
+            border-color: var(--color-text);
+            color: var(--color-surface);
+        }
+
+        .projects__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 32px;
+        }
+
+        /* Карточка проекта */
+        .project-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-light);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .project-card:hover {
+            border-color: var(--color-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        /* Область изображения карточки */
+        .project-card__image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: var(--color-border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+        }
+
+        .project-card:hover .project-card__image img {
+            transform: scale(1.03);
+        }
+
+        /* Заглушка, когда картинки нет */
+        .project-card__placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ebebeb 100%);
+            color: var(--color-text-tertiary);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .project-card__placeholder svg {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 8px;
+            opacity: 0.4;
+        }
+
+        .project-card__placeholder span {
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+
+        /* Информация о проекте */
+        .project-card__info {
+            padding: 24px;
+        }
+
+        .project-card__year {
+            font-size: 12px;
+            color: var(--color-text-tertiary);
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .project-card__name {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .project-card__role {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        .project-card__tag {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-text-tertiary);
+            padding: 4px 10px;
+            border: 1px solid var(--color-border-light);
+            border-radius: 3px;
+        }
+
+        /* ============================================
+           МОДАЛЬНОЕ ОКНО ПРОЕКТА
+           ============================================ */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal__content {
+            position: relative;
+            background: var(--color-surface);
+            border-radius: 12px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: translateY(20px) scale(0.98);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal.active .modal__content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal__close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .modal__close:hover {
+            background: var(--color-text);
+            color: white;
+        }
+
+        .modal__image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: var(--color-border-light);
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal__body {
+            padding: 40px;
+        }
+
+        .modal__year {
+            font-size: 13px;
+            color: var(--color-text-tertiary);
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .modal__name {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .modal__role {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           БЛОК «КОНТАКТЫ»
+           ============================================ */
+        .contacts__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .contact-card {
+            padding: 32px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-light);
+            border-radius: 8px;
+            transition: all var(--transition);
+        }
+
+        .contact-card:hover {
+            border-color: var(--color-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .contact-card__label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .contact-card__value {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .contact-card__value a {
+            color: var(--color-text);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-border);
+            transition: border-color var(--transition);
+        }
+
+        .contact-card__value a:hover {
+            border-color: var(--color-text);
+        }
+
+        /* ============================================
+           ПОДВАЛ (FOOTER)
+           ============================================ */
+        .footer {
+            padding: 40px;
+            border-top: 1px solid var(--color-border-light);
+        }
+
+        .footer__inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer__text {
+            font-size: 13px;
+            color: var(--color-text-tertiary);
+        }
+
+        /* ============================================
+           АНИМАЦИИ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ
+           ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           АДАПТИВНОСТЬ (планшеты и мобильные)
+           ============================================ */
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 80px;
+            }
+
+            .nav__inner {
+                padding: 0 24px;
+            }
+
+            .nav__links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--color-bg);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--color-border-light);
+            }
+
+            .nav__links.open {
+                display: flex;
+            }
+
+            .nav__burger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 100px 24px 60px;
+            }
+
+            .hero__content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero__avatar {
+                width: 200px;
+                order: -1; /* Фото сверху на мобильных */
+            }
+
+            .hero__summary {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .section {
+                padding: var(--section-padding) 24px;
+            }
+
+            .section__header {
+                margin-bottom: 40px;
+            }
+
+            .section__line {
+                display: none;
+            }
+
+            .skills__grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .projects__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer__inner {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .modal__body {
+                padding: 24px;
+            }
+
+            .modal__name {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__name {
+                font-size: 36px;
+            }
+
+            .projects__filters {
+                gap: 6px;
+            }
+
+            .filter-btn {
+                padding: 8px 14px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         НАВИГАЦИЯ (фиксированная сверху)
+         Меняйте текст ссылок по необходимости.
+         ============================================ -->
+    <nav class="nav">
+        <div class="nav__inner">
+            <a href="#" class="nav__logo">Сидорычев Ф.Е.</a>
+            <ul class="nav__links" id="navLinks">
+                <li><a href="#about">О себе</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#projects">Проекты</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <button class="nav__burger" id="navBurger" onclick="toggleMenu()" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         ПЕРВЫЙ ЭКРАН (HERO)
+         Здесь: имя, должность, образование, опыт.
+         Меняйте текст внутри тегов.
+         ============================================ -->
+    <section class="hero" id="about">
+        <div class="hero__inner">
+            <div class="hero__label">Портфолио архитектора</div>
+            <h1 class="hero__name">Сидорычев<br>Фёдор Евгеньевич</h1>
+            <p class="hero__title">Архитектор</p>
+            
+            <!-- ============================================
+                 КОНТЕЙНЕР ПЕРВОГО ЭКРАНА
+                 Слева: образование и опыт (2 колонки)
+                 Справа: портретное фото
+                 ============================================ -->
+            <div class="hero__content">
+
+                <div class="hero__summary">
+                    <!-- ============================
+                         БЛОК «ОБРАЗОВАНИЕ»
+                         Меняйте текст внутри <strong> и <br>
+                         ============================ -->
+                    <div class="hero__summary-block">
+                        <div class="hero__summary-label">Образование</div>
+                        <div class="hero__summary-text">
+                            <strong>МАРХИ</strong> — Московский архитектурный институт, студент 3 курса<br><br>
+                            <strong>МКАГ</strong> — Московский колледж архитектуры и градостроительства, выпускник
+                        </div>
+                    </div>
+
+                    <!-- ============================
+                         БЛОК «ОПЫТ РАБОТЫ»
+                         Меняйте текст внутри <strong> и <br>
+                         ============================ -->
+                    <div class="hero__summary-block">
+                        <div class="hero__summary-label">Опыт работы</div>
+                        <div class="hero__summary-text">
+                            <strong>Мосжилниипроект</strong> — 1 год, архитектор<br><br>
+                            <strong>Бюро Асадова</strong> — 4 месяца<br><br>
+                            <strong>ГлавАПУ</strong> — 3 месяца, изготовление градостроительных и архитектурных макетов, в&nbsp;т.ч. для презентаций мэру Москвы С.С. Собянину
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     ПОРТРЕТНОЕ ФОТО АРХИТЕКТОРА
+                     
+                     Чтобы заменить фото:
+                     Положите файл в images/avatar.jpg
+                     (вертикальный формат 3:4 или квадратный)
+                     
+                     Если файла нет — покажется заглушка
+                     «Фото архитектора»
+                     ============================================ -->
+                <div class="hero__avatar">
+                    <div class="hero__avatar__frame">
+                        <!-- Заглушка (видна, пока фото не загрузится) -->
+                        <div class="hero__avatar__placeholder" id="avatarPlaceholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+                            </svg>
+                            <span>Фото<br>архитектора</span>
+                        </div>
+                        <!-- 
+                            ПУТЬ К ФОТО: images/avatar.jpg
+                            Чтобы поменять — измените src ниже
+                        -->
+                        <img src="images/avatar.jpg" alt="Сидорычев Фёдор Евгеньевич — архитектор" id="avatarImg" style="position:relative;z-index:1;">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         БЛОК «ВЛАДЕНИЕ ПРОГРАММАМИ»
+         
+         Чтобы изменить процент владения программой:
+         1. Найдите нужный блок skill-item
+         2. Измените число в data-percent="XX"
+         3. Измените текст процента рядом (XX%)
+         ============================================ -->
+    <section class="section skills" id="skills">
+        <div class="section__inner">
+            <div class="section__header">
+                <span class="section__number">01</span>
+                <h2 class="section__title">Владение программами</h2>
+                <div class="section__line"></div>
+            </div>
+
+            <div class="skills__grid">
+
+                <!-- AutoCAD — измените data-percent и текст процента -->
+                <div class="skill-item fade-in">
+                    <div class="skill-item__header">
+                        <span class="skill-item__name">AutoCAD</span>
+                        <span class="skill-item__percent">85%</span>
+                    </div>
+                    <div class="skill-item__bar">
+                        <div class="skill-item__fill" data-percent="85"></div>
+                    </div>
+                </div>
+
+                <!-- Revit -->
+                <div class="skill-item fade-in">
+                    <div class="skill-item__header">
+                        <span class="skill-item__name">Revit</span>
+                        <span class="skill-item__percent">70%</span>
+                    </div>
+                    <div class="skill-item__bar">
+                        <div class="skill-item__fill" data-percent="70"></div>
+                    </div>
+                </div>
+
+                <!-- Archicad -->
+                <div class="skill-item fade-in">
+                    <div class="skill-item__header">
+                        <span class="skill-item__name">Archicad</span>
+                        <span class="skill-item__percent">75%</span>
+                    </div>
+                    <div class="skill-item__bar">
+                        <div class="skill-item__fill" data-percent="75"></div>
+                    </div>
+                </div>
+
+                <!-- Rhino / 3ds Max -->
+                <div class="skill-item fade-in">
+                    <div class="skill-item__header">
+                        <span class="skill-item__name">Rhino / 3ds Max</span>
+                        <span class="skill-item__percent">65%</span>
+                    </div>
+                    <div class="skill-item__bar">
+                        <div class="skill-item__fill" data-percent="65"></div>
+                    </div>
+                </div>
+
+                <!-- Photoshop -->
+                <div class="skill-item fade-in">
+                    <div class="skill-item__header">
+                        <span class="skill-item__name">Photoshop</span>
+                        <span class="skill-item__percent">80%</span>
+                    </div>
+                    <div class="skill-item__bar">
+                        <div class="skill-item__fill" data-percent="80"></div>
+                    </div>
+                </div>
+
+                <!-- InDesign -->
+                <div class="skill-item fade-in">
+                    <div class="skill-item__header">
+                        <span class="skill-item__name">InDesign</span>
+                        <span class="skill-item__percent">75%</span>
+                    </div>
+                    <div class="skill-item__bar">
+                        <div class="skill-item__fill" data-percent="75"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         БЛОК «ПРОЕКТЫ»
+         
+         Чтобы добавить новый проект, скопируйте
+         блок <div class="project-card"> и измените:
+         
+         - data-category="working" — категория:
+             working  = Рабочий проект
+             study    = Учебный проект
+             model    = Макет
+         
+         - data-image="images/project1.jpg" — путь к картинке
+         - data-year="2024" — год
+         - data-name="Название проекта" — название
+         - data-role="Описание роли" — описание
+         
+         Картинки хранятся в папке images/
+         Если файла нет — покажется аккуратная заглушка.
+         ============================================ -->
+    <section class="section" id="projects">
+        <div class="section__inner">
+            <div class="section__header">
+                <span class="section__number">02</span>
+                <h2 class="section__title">Проекты</h2>
+                <div class="section__line"></div>
+            </div>
+
+            <!-- Фильтры по категориям -->
+            <div class="projects__filters">
+                <button class="filter-btn active" data-filter="all">Все проекты</button>
+                <button class="filter-btn" data-filter="working">Рабочие проекты</button>
+                <button class="filter-btn" data-filter="study">Учебные проекты</button>
+                <button class="filter-btn" data-filter="model">Макеты</button>
+            </div>
+
+            <!-- Сетка проектов -->
+            <div class="projects__grid">
+
+                <!-- ================================
+                     ПРОЕКТ 1 — Рабочий проект
+                     ================================ -->
+                <div class="project-card fade-in"
+                     data-category="working"
+                     data-image="images/project1.jpg"
+                     data-year="2024"
+                     data-name="Жилой комплекс «Парковый»"
+                     data-role="Разработка архитектурных решений жилых корпусов. Подготовка рабочей документации, участие в согласованиях.">
+                    <div class="project-card__image">
+                        <!-- Заглушка показывается, если картинка не загрузилась -->
+                        <div class="project-card__placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="21" x2="9" y2="9"/>
+                            </svg>
+                            <span>Изображение</span>
+                        </div>
+                        <img src="images/project1.jpg" alt="Жилой комплекс «Парковый»" style="position:relative;z-index:1;">
+                    </div>
+                    <div class="project-card__info">
+                        <div class="project-card__year">2024</div>
+                        <div class="project-card__name">Жилой комплекс «Парковый»</div>
+                        <div class="project-card__role">Архитектурные решения, рабочая документация</div>
+                        <span class="project-card__tag">Рабочий проект</span>
+                    </div>
+                </div>
+
+                <!-- ================================
+                     ПРОЕКТ 2 — Рабочий проект
+                     ================================ -->
+                <div class="project-card fade-in"
+                     data-category="working"
+                     data-image="images/project2.jpg"
+                     data-year="2023"
+                     data-name="Реконструкция офисного здания"
+                     data-role="Обмерные работы, разработка планировочных решений фасадов. Визуализация интерьеров общественных зон.">
+                    <div class="project-card__image">
+                        <div class="project-card__placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="21" x2="9" y2="9"/>
+                            </svg>
+                            <span>Изображение</span>
+                        </div>
+                        <img src="images/project2.jpg" alt="Реконструкция офисного здания" style="position:relative;z-index:1;">
+                    </div>
+                    <div class="project-card__info">
+                        <div class="project-card__year">2023</div>
+                        <div class="project-card__name">Реконструкция офисного здания</div>
+                        <div class="project-card__role">Обмеры, планировочные решения, визуализация</div>
+                        <span class="project-card__tag">Рабочий проект</span>
+                    </div>
+                </div>
+
+                <!-- ================================
+                     ПРОЕКТ 3 — Учебный проект МАРХИ
+                     ================================ -->
+                <div class="project-card fade-in"
+                     data-category="study"
+                     data-image="images/project3.jpg"
+                     data-year="2024"
+                     data-name="Культурный центр на набережной"
+                     data-role="Учебный проект МАРХИ. Концептуальное проектирование общественного здания. Разработка генплана, планов, разрезов и визуализаций.">
+                    <div class="project-card__image">
+                        <div class="project-card__placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="21" x2="9" y2="9"/>
+                            </svg>
+                            <span>Изображение</span>
+                        </div>
+                        <img src="images/project3.jpg" alt="Культурный центр на набережной" style="position:relative;z-index:1;">
+                    </div>
+                    <div class="project-card__info">
+                        <div class="project-card__year">2024</div>
+                        <div class="project-card__name">Культурный центр на набережной</div>
+                        <div class="project-card__role">Концепция, генплан, планы, разрезы, визуализация</div>
+                        <span class="project-card__tag">Учебный проект — МАРХИ</span>
+                    </div>
+                </div>
+
+                <!-- ================================
+                     ПРОЕКТ 4 — Учебный проект МКАГ
+                     ================================ -->
+                <div class="project-card fade-in"
+                     data-category="study"
+                     data-image="images/project4.jpg"
+                     data-year="2022"
+                     data-name="Жилой дом переменной этажности"
+                     data-role="Дипломный проект МКАГ. Проектирование жилого комплекса с инфраструктурой. Полный комплект чертежей и макет.">
+                    <div class="project-card__image">
+                        <div class="project-card__placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="21" x2="9" y2="9"/>
+                            </svg>
+                            <span>Изображение</span>
+                        </div>
+                        <img src="images/project4.jpg" alt="Жилой дом переменной этажности" style="position:relative;z-index:1;">
+                    </div>
+                    <div class="project-card__info">
+                        <div class="project-card__year">2022</div>
+                        <div class="project-card__name">Жилой дом переменной этажности</div>
+                        <div class="project-card__role">Дипломный проект, полный комплект чертежей</div>
+                        <span class="project-card__tag">Учебный проект — МКАГ</span>
+                    </div>
+                </div>
+
+                <!-- ================================
+                     ПРОЕКТ 5 — Макет ГлавАПУ
+                     ================================ -->
+                <div class="project-card fade-in"
+                     data-category="model"
+                     data-image="images/project5.jpg"
+                     data-year="2023"
+                     data-name="Макет территории «Зарядье»"
+                     data-role="Изготовление градостроительного макета для презентации мэру Москвы С.С. Собянину. Работа с деталями, ландшафтом, освещением.">
+                    <div class="project-card__image">
+                        <div class="project-card__placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="21" x2="9" y2="9"/>
+                            </svg>
+                            <span>Изображение</span>
+                        </div>
+                        <img src="images/project5.jpg" alt="Макет территории «Зарядье»" style="position:relative;z-index:1;">
+                    </div>
+                    <div class="project-card__info">
+                        <div class="project-card__year">2023</div>
+                        <div class="project-card__name">Макет территории «Зарядье»</div>
+                        <div class="project-card__role">Градостроительный макет для презентации мэру Москвы</div>
+                        <span class="project-card__tag">Макет — ГлавАПУ</span>
+                    </div>
+                </div>
+
+                <!-- ================================
+                     ПРОЕКТ 6 — Макет ГлавАПУ
+                     ================================ -->
+                <div class="project-card fade-in"
+                     data-category="model"
+                     data-image="images/project6.jpg"
+                     data-year="2023"
+                     data-name="Архитектурный макет бизнес-центра"
+                     data-role="Изготовление детализированного макета отдельно стоящего здания. Презентационный формат для заказчика.">
+                    <div class="project-card__image">
+                        <div class="project-card__placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="21" x2="9" y2="9"/>
+                            </svg>
+                            <span>Изображение</span>
+                        </div>
+                        <img src="images/project6.jpg" alt="Архитектурный макет бизнес-центра" style="position:relative;z-index:1;">
+                    </div>
+                    <div class="project-card__info">
+                        <div class="project-card__year">2023</div>
+                        <div class="project-card__name">Архитектурный макет бизнес-центра</div>
+                        <div class="project-card__role">Детализированный макет, презентационный формат</div>
+                        <span class="project-card__tag">Макет — ГлавАПУ</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         БЛОК «КОНТАКТЫ»
+         Замените ссылки и данные на свои реальные.
+         ============================================ -->
+    <section class="section" id="contacts" style="background: var(--color-surface); border-top: 1px solid var(--color-border-light);">
+        <div class="section__inner">
+            <div class="section__header">
+                <span class="section__number">03</span>
+                <h2 class="section__title">Контакты</h2>
+                <div class="section__line"></div>
+            </div>
+
+            <div class="contacts__grid">
+                <!-- Telegram — замените ссылку и имя -->
+                <div class="contact-card fade-in">
+                    <div class="contact-card__label">Telegram</div>
+                    <div class="contact-card__value">
+                        <a href="https://t.me/username" target="_blank">@username</a>
+                    </div>
+                </div>
+
+                <!-- Email — замените адрес -->
+                <div class="contact-card fade-in">
+                    <div class="contact-card__label">Почта</div>
+                    <div class="contact-card__value">
+                        <a href="mailto:email@example.com">email@example.com</a>
+                    </div>
+                </div>
+
+                <!-- Телефон — замените номер -->
+                <div class="contact-card fade-in">
+                    <div class="contact-card__label">Телефон</div>
+                    <div class="contact-card__value">
+                        <a href="tel:+79001234567">+7 (900) 123-45-67</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ПОДВАЛ
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <span class="footer__text">© 2024 Сидорычев Фёдор Евгеньевич</span>
+            <span class="footer__text">Архитектор</span>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         МОДАЛЬНОЕ ОКНО ПРОЕКТА
+         Появляется при клике на карточку проекта
+         ============================================ -->
+    <div class="modal" id="projectModal">
+        <div class="modal__overlay" onclick="closeModal()"></div>
+        <div class="modal__content">
+            <button class="modal__close" onclick="closeModal()" aria-label="Закрыть">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="1" y1="1" x2="13" y2="13"/>
+                    <line x1="13" y1="1" x2="1" y2="13"/>
+                </svg>
+            </button>
+            <div class="modal__image" id="modalImage"></div>
+            <div class="modal__body">
+                <div class="modal__year" id="modalYear"></div>
+                <h3 class="modal__name" id="modalName"></h3>
+                <p class="modal__role" id="modalRole"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ============================================
+        // МОБИЛЬНОЕ МЕНЮ (бургер)
+        // ============================================
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // Закрываем мобильное меню при клике на ссылку
+        document.querySelectorAll('.nav__links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // ============================================
+        // ОБРАБОТКА ЗАГРУЗКИ ФОТО АРХИТЕКТОРА (АВАТАРА)
+        // Если images/avatar.jpg не найден — скрываем img,
+        // чтобы была видна заглушка «Фото архитектора»
+        // ============================================
+        (function() {
+            var avatarImg = document.getElementById('avatarImg');
+            var avatarPlaceholder = document.getElementById('avatarPlaceholder');
+            if (!avatarImg || !avatarPlaceholder) return;
+
+            avatarImg.addEventListener('load', function() {
+                // Фото загрузилось — скрываем заглушку
+                avatarPlaceholder.style.display = 'none';
+            });
+            avatarImg.addEventListener('error', function() {
+                // Фото не найдено — скрываем img, заглушка видна
+                this.style.display = 'none';
+            });
+            // Если картинка уже загружена из кэша
+            if (avatarImg.complete && avatarImg.naturalWidth > 0) {
+                avatarPlaceholder.style.display = 'none';
+            } else if (avatarImg.complete && avatarImg.naturalWidth === 0) {
+                avatarImg.style.display = 'none';
+            }
+        })();
+
+        // ============================================
+        // ОБРАБОТКА ЗАГРУЗКИ ИЗОБРАЖЕНИЙ ПРОЕКТОВ
+        // Если картинка не загрузилась — скрываем img,
+        // чтобы была видна заглушка под ним
+        // ============================================
+        document.querySelectorAll('.project-card__image img').forEach(function(img) {
+            img.addEventListener('load', function() {
+                // Картинка загрузилась — скрываем заглушку
+                var placeholder = this.parentElement.querySelector('.project-card__placeholder');
+                if (placeholder) {
+                    placeholder.style.display = 'none';
+                }
+            });
+            img.addEventListener('error', function() {
+                // Картинка не загрузилась — скрываем img, показываем заглушку
+                this.style.display = 'none';
+            });
+            // Если картинка уже загружена (из кэша)
+            if (img.complete && img.naturalWidth > 0) {
+                var placeholder = img.parentElement.querySelector('.project-card__placeholder');
+                if (placeholder) {
+                    placeholder.style.display = 'none';
+                }
+            } else if (img.complete && img.naturalWidth === 0) {
+                img.style.display = 'none';
+            }
+        });
+
+        // ============================================
+        // ФИЛЬТРАЦИЯ ПРОЕКТОВ
+        // ============================================
+        var filterButtons = document.querySelectorAll('.filter-btn');
+        var projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(function(button) {
+            button.addEventListener('click', function() {
+                // Убираем активный класс со всех кнопок
+                filterButtons.forEach(function(btn) { btn.classList.remove('active'); });
+                // Добавляем активный класс на нажатую кнопку
+                button.classList.add('active');
+
+                var filter = button.getAttribute('data-filter');
+
+                projectCards.forEach(function(card) {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // ============================================
+        // МОДАЛЬНОЕ ОКНО ПРОЕКТА
+        // Открывается при клике на карточку проекта
+        // ============================================
+        projectCards.forEach(function(card) {
+            card.addEventListener('click', function() {
+                var modal = document.getElementById('projectModal');
+                var modalImage = document.getElementById('modalImage');
+                var modalYear = document.getElementById('modalYear');
+                var modalName = document.getElementById('modalName');
+                var modalRole = document.getElementById('modalRole');
+
+                // Получаем данные из data-атрибутов карточки
+                var image = card.getAttribute('data-image');
+                var year = card.getAttribute('data-year');
+                var name = card.getAttribute('data-name');
+                var role = card.getAttribute('data-role');
+
+                // Заполняем модальное окно
+                modalYear.textContent = year;
+                modalName.textContent = name;
+                modalRole.textContent = role;
+
+                // Создаём картинку в модальном окне
+                modalImage.innerHTML = '';
+                var img = document.createElement('img');
+                img.src = image;
+                img.alt = name;
+                img.addEventListener('error', function() {
+                    // Если картинки нет — показываем заглушку
+                    modalImage.innerHTML = '<div class="project-card__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="width:48px;height:48px"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg><span>Изображение</span></div>';
+                });
+                modalImage.appendChild(img);
+
+                // Открываем модальное окно
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Закрытие модального окна
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Закрытие модального окна по клавише Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ============================================
+        // АНИМАЦИЯ ПОЯВЛЕНИЯ ЭЛЕМЕНТОВ ПРИ СКРОЛЛЕ
+        // ============================================
+        var observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Если это полоска навыка — анимируем её заполнение
+                    var fill = entry.target.querySelector('.skill-item__fill');
+                    if (fill) {
+                        var percent = fill.getAttribute('data-percent');
+                        setTimeout(function() {
+                            fill.style.width = percent + '%';
+                        }, 200);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за всеми элементами с классом fade-in
+        document.querySelectorAll('.fade-in').forEach(function(el) {
+            observer.observe(el);
+        });
+
+        // ============================================
+        // ПОДСВЕТКА АКТИВНОГО ПУНКТА НАВИГАЦИИ
+        // ============================================
+        var sections = document.querySelectorAll('section[id]');
+        var navLinksAll = document.querySelectorAll('.nav__links a');
+
+        window.addEventListener('scroll', function() {
+            var current = '';
+            sections.forEach(function(section) {
+                var sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksAll.forEach(function(link) {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--color-text)';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
