@@ -1210,7 +1210,7 @@
                      data-location="д. Машково"
                      data-role="Архитектурные решения, планы, фасады, разрезы"
                      data-description="Учебный проект приходского храма вместимостью 500 человек. Разработаны объёмно-планировочное решение, композиция фасадов в традиционной храмовой стилистике, планы этажей, продольный и поперечный разрезы, а также благоустройство прилегающей территории."
-                     data-gallery='["images/project1_main.jpg","images/project1_plan1.jpg","images/project1_plan2.jpg","images/project1_section.jpg"]'>
+                     data-gallery='["images/project1_main.jpg","images/project1_1.jpg","images/project1_2.jpg","images/project1_3.jpg","images/project1_4.jpg"]'>
                     <div class="project-card__image">
                         <div class="project-card__placeholder">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -1239,7 +1239,7 @@
                      data-location="д. Машково"
                      data-role="Объёмно-планировочное решение, чертежи"
                      data-description="Компактный приходской храм на 150 человек, спроектированный с учётом масштаба окружающего ландшафта. В состав проекта вошли генеральный план участка, поэтажные планы, фасады и конструктивные разрезы."
-                     data-gallery='["images/project2_main.jpg","images/project2_plan1.jpg","images/project2_section.jpg"]'>
+                    data-gallery='["images/project2_main.jpg","images/project2_1.jpg","images/project2_2.jpg","images/project2_3.jpg","images/project2_4.jpg"]'>
                     <div class="project-card__image">
                         <div class="project-card__placeholder">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -1268,7 +1268,7 @@
                      data-location="г. Нижний Новгород, ул. Усиевича, 21"
                      data-role="Концепция жилого здания средней этажности"
                      data-description="Концепция многоквартирного жилого дома средней этажности в застройке Нижнего Новгорода. Главный акцент сделан на пластике фасадов с плавными рельефными элементами, панорамном остеклении и центральном арочном проёме, связывающем дворовое пространство с улицей."
-                     data-gallery='["images/project3_main.jpg","images/project3_plan1.jpg","images/project3_facade.jpg","images/project3_section.jpg"]'>
+                    data-gallery='["images/project3_main.jpg","images/project3_1.jpg","images/project3_2.jpg","images/project3_3.jpg","images/project3_4.jpg"]'>
                     <div class="project-card__image">
                         <div class="project-card__placeholder">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -1297,7 +1297,7 @@
                      data-location="г. Астрахань, ул. Набережная Приволжского затона, 14"
                      data-role="Курсовой проект многоквартирного дома (20 квартир)"
                      data-description="Курсовой проект современного многоквартирного дома средней этажности для Астрахани с выразительным контрастом терракотовых и графитовых фасадов. Разработаны генплан с дворовым благоустройством, планировки 20 квартир (от 62 до 98 м²), фасады и разрезы. ТЭП: площадь застройки — 580 м², общая площадь — 4170 м², жилая площадь — 700 м², строительный объём — 12 716 м³."
-                     data-gallery='["images/project4_main.jpg","images/project4_plan1.jpg","images/project4_facade.jpg","images/project4_section.jpg"]'>
+                    data-gallery='["images/project4_main.jpg","images/project4_1.jpg","images/project4_2.jpg","images/project4_3.jpg","images/project4_4.jpg"]'>
                     <div class="project-card__image">
                         <div class="project-card__placeholder">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -1326,7 +1326,7 @@
                      data-location="г. Нижний Новгород, набережная Гребного канала"
                      data-role="Общественное спортивное здание на набережной"
                      data-description="Общественное спортивное здание на набережной Гребного канала, объединяющее велопрокат, мастерские, зоны отдыха и общественные пространства. Здание решено с панорамным витражным остеклением, деревянной отделкой и динамичной скатной кровлей, плавно переходящей в ландшафт."
-                     data-gallery='["images/project5_main.jpg","images/project5_plan1.jpg","images/project5_facade.jpg","images/project5_section.jpg"]'>
+                     data-gallery='["images/project5_main.jpg","images/project5_1.jpg","images/project5_2.jpg","images/project5_3.jpg","images/project5_4.jpg"]'>
                     <div class="project-card__image">
                         <div class="project-card__placeholder">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -1563,6 +1563,75 @@
             <span class="footer__text">Архитектор</span>
         </div>
     </footer>
+    <style>
+        .modal__carousel-slide {
+            background: #f6f6f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal__carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: zoom-in;
+        }
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15, 15, 15, 0.94);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            backdrop-filter: blur(4px);
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox__img {
+            max-width: 95vw;
+            max-height: 92vh;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            cursor: zoom-out;
+        }
+        .lightbox__close,
+        .lightbox__btn {
+            position: fixed;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10000;
+        }
+        .lightbox__close:hover,
+        .lightbox__btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .lightbox__close { top: 20px; right: 24px; width: 42px; height: 42px; }
+        .lightbox__btn { top: 50%; transform: translateY(-50%); width: 44px; height: 44px; }
+        .lightbox__btn--prev { left: 20px; }
+        .lightbox__btn--next { right: 20px; }
+        .lightbox__counter {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+    </style>
 
     <!-- ============================================
          МОДАЛЬНОЕ ОКНО ПРОЕКТА (с каруселью)
@@ -1903,6 +1972,64 @@
                 }
             });
         });
+    </script>
+    <div class="lightbox" id="imageLightbox" onclick="if(event.target === this) closeLightbox()">
+        <button class="lightbox__close" onclick="closeLightbox()" aria-label="Закрыть">
+            <svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="1" y1="1" x2="13" y2="13"/>
+                <line x1="13" y1="1" x2="1" y2="13"/>
+            </svg>
+        </button>
+        <button class="lightbox__btn lightbox__btn--prev" id="lightboxPrev" onclick="stepLightbox(-1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <img class="lightbox__img" id="lightboxImg" src="" alt="Полный экран" onclick="closeLightbox()">
+        <button class="lightbox__btn lightbox__btn--next" id="lightboxNext" onclick="stepLightbox(1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <div class="lightbox__counter" id="lightboxCounter"></div>
+    </div>
+
+    <script>
+        var lbImages = [];
+        var lbIndex = 0;
+
+        document.getElementById('modalMediaContainer').addEventListener('click', function(e) {
+            if (e.target.tagName !== 'IMG') return;
+            var imgs = Array.from(this.querySelectorAll('img'));
+            lbImages = imgs.map(function(img) { return img.src; });
+            lbIndex = imgs.indexOf(e.target);
+            if (lbIndex < 0) lbIndex = 0;
+            renderLightbox();
+            document.getElementById('imageLightbox').classList.add('active');
+        });
+
+        function renderLightbox() {
+            document.getElementById('lightboxImg').src = lbImages[lbIndex];
+            var multi = lbImages.length > 1;
+            document.getElementById('lightboxCounter').textContent = (lbIndex + 1) + ' / ' + lbImages.length;
+            document.getElementById('lightboxCounter').style.display = multi ? '' : 'none';
+            document.getElementById('lightboxPrev').style.display = multi ? '' : 'none';
+            document.getElementById('lightboxNext').style.display = multi ? '' : 'none';
+        }
+
+        function stepLightbox(dir) {
+            if (lbImages.length <= 1) return;
+            lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+            renderLightbox();
+        }
+
+        function closeLightbox() {
+            document.getElementById('imageLightbox').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            var lb = document.getElementById('imageLightbox');
+            if (!lb.classList.contains('active')) return;
+            if (e.key === 'Escape') { e.stopImmediatePropagation(); closeLightbox(); }
+            if (e.key === 'ArrowRight') stepLightbox(1);
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+        }, true);
     </script>
 
 </body>
