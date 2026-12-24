@@ -1586,12 +1586,15 @@
             align-items: center;
             justify-content: center;
         }
-        .modal__carousel-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            cursor: zoom-in;
-        }
+            .modal__carousel-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        cursor: zoom-in;
+    }
+    .modal__carousel-slide:first-child img {
+        object-fit: cover;
+    }
         .lightbox {
             position: fixed;
             inset: 0;
